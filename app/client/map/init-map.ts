@@ -13,7 +13,7 @@ import { GPUInitializationError, Map, setWorkerUrl, type ErrorEvent } from "mapl
 
 // MapLibre 6 loads its worker from a real URL instead of a blob, resolved
 // against `import.meta.url` — i.e. next to our esbuild bundle, where it is not.
-// build.ts vendors the worker (and the chunk it imports) here instead.
+// build.ts vendors the worker here instead.
 setWorkerUrl("/vendor/maplibre-gl-worker.mjs");
 
 interface IMapInitializer {

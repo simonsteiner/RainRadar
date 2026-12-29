@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Upgraded MapLibre GL JS from 5.x to 6.6.0. MapLibre 6 is ESM-only,
+- Upgraded MapLibre GL JS from 5.x to 6.23. MapLibre 6 is ESM-only,
   requires WebGL 2 and targets ES2022; the client build target moved to
   ES2022 to match.
   - MapLibre's stylesheet is now vendored from `node_modules` at build time

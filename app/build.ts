@@ -14,21 +14,17 @@ dotenv.config();
  * already drifted several majors behind the bundled library. Taking it from
  * node_modules keeps CSS and JS on the same version by construction.
  *
- * The worker files have to ship too. MapLibre 6 loads its worker from a real
+ * The worker has to ship too. MapLibre 6 loads its worker from a real
  * URL rather than a blob, and derives that URL from `import.meta.url` — which
  * for us points at the esbuild bundle, where no worker sits next to it. So we
- * place the worker alongside the shared chunk it imports and override the
- * lookup with `setWorkerUrl` (see client/map/init-map.ts).
+ * copy the worker, one self-contained file since 6.13, and override the lookup
+ * with `setWorkerUrl` (see client/map/init-map.ts).
  */
 const VENDOR_DIR = "public/vendor";
-const MAPLIBRE_ASSETS = [
-  "maplibre-gl.css",
-  "maplibre-gl-worker.mjs",
-  "maplibre-gl-shared.mjs",
-];
+const MAPLIBRE_ASSETS = ["maplibre-gl.css", "maplibre-gl-worker.mjs"];
 
 function vendorMapLibreAssets() {
-  fs.mkdirSync(VENDOR_DIR, { recursive: true });
+  clearDirectory(VENDOR_DIR);
   for (const asset of MAPLIBRE_ASSETS) {
     const source = fileURLToPath(import.meta.resolve(`maplibre-gl/dist/${asset}`));
     fs.copyFileSync(source, path.join(VENDOR_DIR, asset));

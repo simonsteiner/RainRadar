@@ -64,7 +64,7 @@ Both modes:
 
 - emit ES modules targeting ES2022, the baseline MapLibre GL 6 ships and requires
 - inline `MAPTILER_KEY` into the bundle, and exit if it is not set
-- copy MapLibre's stylesheet, worker and shared chunk from `node_modules` into `public/vendor/` (generated and gitignored). The worker has to ship as a real file because MapLibre 6 loads it by URL rather than as a blob.
+- copy MapLibre's stylesheet and worker from `node_modules` into `public/vendor/` (generated and gitignored). The worker has to ship as a real file because MapLibre 6 loads it by URL rather than as a blob.
 
 The build never type-checks: esbuild strips types without looking at them. Run `npm run typecheck` to check them.
 
